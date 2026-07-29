@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ============================================================
+   한 차시 수업 코스웨어  [중국어 발음 단원]
+   ── 구성: 학습목표 → 도입 → 핵심 개념 → 해보기 → 정리 질문(→구글시트 자동 수집)
+============================================================ -->
+<title>중국어 발음과 한어병음의 이해 — 코스웨어</title>
+<style>
+  :root{
+    /* 브랜드 액센트 컬러 (블루 톤) */
+    --accent:#4263eb; --accent-2:#748ffc;
+    --ink:#212529; --muted:#868e96; --line:#e9ecef; --bg:#f8f9fa; --card:#fff;
+    --ok:#2b8a3e; --err:#e03131;
+    --shadow:0 3px 14px rgba(0,0,0,.07); --radius:16px;
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px;word-break:keep-all;overflow-wrap:break-word;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:0 18px 90px}
+  .hero{background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#fff;padding:40px 26px 34px;
+    border-radius:0 0 26px 26px;box-shadow:0 8px 24px rgba(66,99,235,.28)}
+  .hero .num{font-size:13px;font-weight:800;opacity:.9}
+  .hero h1{margin:6px 0 8px;font-size:26px;letter-spacing:-.5px}
+  .hero p{margin:0;opacity:.96;font-size:15px}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 22px 20px;margin-top:20px;box-shadow:var(--shadow)}
+  h2{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 14px}
+  h2 .n{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;border-radius:8px;font-size:14px;font-weight:800;flex:none}
+
+  .goals{display:grid;gap:10px}
+  .goal{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;background:#fbfcff}
+  .goal b{color:var(--accent)}
+
+  .lead{font-size:16px;margin:0}
+  .concept{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px}
+  .concept h3{margin:0 0 6px;font-size:16px;color:var(--accent)}
+  .concept p{margin:6px 0}
+  .eq{display:inline-block;background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;
+    padding:8px 14px;font-weight:700;color:var(--accent);margin:8px 0}
+  .example{background:#f4fbf6;border:1px solid #b2f2bb;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:14.5px}
+  .example b{color:#2b8a3e}
+  .mis{background:#fff5f5;border:1px solid #ffc9c9;border-radius:10px;padding:10px 14px;margin-top:10px;font-size:14.5px}
+  .mis b{color:#c92a2a}
+  .steps{counter-reset:st;list-style:none;padding:0;margin:8px 0 0}
+  .steps li{position:relative;padding:9px 0 9px 36px;border-bottom:1px solid var(--line)}
+  .steps li:last-child{border:none}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:8px;width:25px;height:25px;
+    background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+  .tip{background:#fff9db;border:1px solid #ffe066;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14px}
+  .oxcheck{display:grid;gap:10px;margin-top:12px}
+  .oxitem{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfcff}
+  .oxq{margin:0 0 8px;font-weight:700}
+  .oxchoice{display:inline-flex;align-items:center;gap:6px;margin:0 8px 6px 0;color:var(--accent);font-weight:800;border:1px solid var(--accent-2);border-radius:999px;padding:4px 10px;background:#fff}
+  .oxitem details{margin-top:8px}
+  .oxitem summary{cursor:pointer;color:var(--accent);font-weight:800;font-size:14px}
+  .answer{margin:8px 0 0;color:var(--ink);font-size:14px}
+  .eq{word-break:normal;overflow-wrap:anywhere}
+  .oxchoice{cursor:pointer;font-family:inherit}
+  .oxchoice.correct{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .oxchoice.wrong{background:var(--err);color:#fff;border-color:var(--err)}
+  .oxfb{margin:8px 0 0;font-weight:800;font-size:14px}
+  .oxfb.ok{color:var(--ok)} .oxfb.err{color:var(--err)}
+
+  /* 결론 질문 폼 (검증된 패턴 — 건드리지 말 것) */
+  .quiz label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+  .quiz input,.quiz textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+    font-size:15px;font-family:inherit;background:#fff}
+  .quiz .row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .quiz .row label{flex:1;min-width:140px}
+  .qf{margin-bottom:14px}
+  .qq{margin:0 0 6px;font-weight:600}
+  .submitbtn{margin-top:6px;background:var(--accent);color:#fff;border:none;font-weight:800;font-size:16px;
+    padding:12px 22px;border-radius:12px;cursor:pointer;box-shadow:var(--shadow)}
+  .submitbtn:hover{filter:brightness(1.06)} .submitbtn:disabled{opacity:.55;cursor:default}
+  .formstatus{margin-top:10px;font-weight:700;font-size:14px}
+  .formstatus.ok{color:var(--ok)} .formstatus.err{color:var(--err)}
+  .formnote{color:var(--muted);font-size:13px;margin-top:8px}
+  footer{margin-top:40px;color:var(--muted);font-size:13px;text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="num">중국어 · 2학년</span>
+  <h1>0단원. 중국어 발음과 한어병음의 이해</h1>
+  <p>한어병음과 성조의 원리를 익혀 디지털 기기에 중국어를 정확히 입력하고 전공에 활용해 봅시다.</p>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2><span class="n">1</span> 오늘 배우는 것</h2>
+    <div class="goals">
+      <div class="goal"><b>교과</b> — 중국어 발음의 3요소(성모, 운모, 성조) 및 한어병음의 원리를 설명하고 올바르게 읽을 수 있다.</div>
+      <div class="goal"><b>인공지능</b> — AI 성조 분석 도구와 지능형 입력기의 작동 원리 및 활용 한계를 말할 수 있다.</div>
+      <div class="goal"><b>교과 + AI 융합</b> — 중국어 발음 지식을 바탕으로 AI 성조 피드백을 분석하여 자신의 발음을 교정하고 전공 용어를 검색할 수 있다.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span> 왜 배울까?</h2>
+    <p class="lead">중국산 전자 부품이나 화학 시약을 주문했을 때 매뉴얼이나 검색창에 한자 대신 알파벳이 가득하다면 어떻게 읽고 검색해야 할까요?</p>
+    <div class="example"><b>도입 예시</b> — 스마트폰에서 'Xiaomi(小米)' 같은 중국 브랜드나 전공 용어를 입력할 때 알파벳 표기인 '한어병음'을 모르면 검색 자체가 불가능합니다. 현대 디지털 환경에서 중국어 입력의 90% 이상은 이 한어병음을 통해 이루어집니다.</div>
+    <div class="tip">수업 전 확인: 한어병음은 영어가 아니라 로마자를 빌려 표기한 '중국어 발음 기호'라는 점을 기억하세요!</div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span> 핵심 개념</h2>
+
+    <div class="concept">
+      <h3>1. 보통화(普通话)</h3>
+      <p><b>뜻</b> — 중국의 공식 표준어입니다. 중국은 영토가 넓어 지역별 방언 격차가 심하므로 베이징 음을 기준 삼아 전국 통용 표준어를 만들었습니다.</p>
+      <p><b>왜 중요할까?</b> — 화학 공정이나 전자 기기 생산 현장에서 중국인 기술자나 산업체와 협업할 때 의사소통의 공통 기준이 됩니다.</p>
+      <div class="example"><b>예시</b> — 한국의 표준어와 제주도 방언의 관계처럼, 소통의 기준이 되는 공용어입니다.</div>
+      <div class="mis"><b>헷갈리기 쉬운 점</b> — 베이징 방언 그 자체가 아니라, 베이징 음을 기초로 단련된 공통 표준어입니다.</div>
+      <span class="eq">중국의 표준어는 베이징 음을 기초로 한 '보통화'이다!</span>
+    </div>
+
+    <div class="concept">
+      <h3>2. 성조(声调)</h3>
+      <p><b>뜻</b> — 소리의 높낮이입니다. 중국어는 음의 높낮이에 따라 단어의 뜻이 완전히 달라지며, 기본 4개 성조와 가볍게 내는 경성이 있습니다.</p>
+      <p><b>왜 중요할까?</b> — 같은 소리 형태라도 높낮이가 다르면 완전히 다른 단어가 되므로 정확한 정보 전달을 위해 필수적입니다.</p>
+      <div class="example"><b>예시</b> — 'mā'는 어머니, 'mǎ'는 말(동물)을 뜻하듯 성조 변화에 따라 의미가 변합니다.</div>
+      <div class="mis"><b>헷갈리기 쉬운 점</b> — 성조는 감정 표현이 아니라 단어 뜻을 결정하는 고유한 음높이 규칙입니다.</div>
+      <span class="eq">중국어는 높낮이(성조)가 틀리면 아예 다른 단어가 된다!</span>
+    </div>
+
+    <div class="concept">
+      <h3>3. 한어병음(汉语拼音)</h3>
+      <p><b>뜻</b> — 중국어 발음을 로마자(알파벳)로 표기하는 방식입니다. 한자의 소리를 나타내기 위한 일종의 '발음 기호'입니다.</p>
+      <p><b>왜 중요할까?</b> — 디지털 기기(스마트폰, PC) 키보드로 중국어 한자를 입력하거나 사전 검색을 할 때 필수 도구로 사용됩니다.</p>
+      <div class="example"><b>예시</b> — '你好'를 읽거나 키보드로 치기 위해 'Nǐ hǎo'라고 알파벳으로 표기하는 것입니다.</div>
+      <div class="mis"><b>헷갈리기 쉬운 점</b> — 영어 알파벳과 모양은 같지만 읽는 법칙(예: ü 등)은 중국어 고유 규칙을 따릅니다.</div>
+      <span class="eq">한어병음은 한자를 읽고 디지털 기기에 입력하기 위한 필수 도구이다!</span>
+    </div>
+
+    <div class="concept">
+      <h3>4. 성모(声母)와 운모(韵母)</h3>
+      <p><b>뜻</b> — 한 음절의 앞부분 자음 성분인 '성모'와 뒷부분 모음 성분인 '운모'를 말합니다. 음절은 보통 '성모 + 운모 + 성조'로 완성됩니다.</p>
+      <p><b>왜 중요할까?</b> — 중국어의 모든 소리 구조를 이해하고 정확하게 소리 내어 발음하기 위한 기본 구성 단위입니다.</p>
+      <div class="example"><b>예시</b> — 'mā'에서 'm'은 성모, 'a'는 운모, '¯' 표시가 1성 성조입니다.</div>
+      <div class="mis"><b>헷갈리기 쉬운 점</b> — 성모는 음절의 첫머리 자음, 운모는 그 뒤에 오는 모음 중심 성분입니다.</div>
+      <span class="eq">중국어 발음의 3요소는 성모, 운모, 성조이다!</span>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span> 개념 확인 OX</h2>
+    <p class="lead">O 또는 X를 눌러 바로 정답을 확인하는 간단한 OX입니다. (이 답은 구글시트로 전송되지 않습니다.)</p>
+    <div class="oxcheck">
+      <div class="oxitem" data-answer="O">
+        <p class="oxq">1. 중국어의 성조는 소리의 높낮이를 의미하며, 높낮이에 따라 단어의 뜻이 구분된다.</p>
+        <button type="button" class="oxchoice" data-v="O">O 맞다</button><button type="button" class="oxchoice" data-v="X">X 아니다</button>
+        <p class="oxfb" hidden></p><p class="answer" hidden>정답: O — 이유: 중국어는 동일한 한어병음이라도 성조(높낮이)가 다르면 전혀 다른 의미가 됩니다.</p>
+      </div>
+      <div class="oxitem" data-answer="X">
+        <p class="oxq">2. '보통화'는 중국의 여러 방언 중 하나이며 표준어와는 관련이 없다.</p>
+        <button type="button" class="oxchoice" data-v="O">O 맞다</button><button type="button" class="oxchoice" data-v="X">X 아니다</button>
+        <p class="oxfb" hidden></p><p class="answer" hidden>정답: X — 이유: 보통화는 베이징 음을 기초로 하여 확립된 중국의 공통 표준어입니다.</p>
+      </div>
+      <div class="oxitem" data-answer="O">
+        <p class="oxq">3. 한어병음은 한자의 읽는 법을 로마자로 표기한 것으로, 스마트폰이나 컴퓨터에서 한자를 입력할 때 필수적이다.</p>
+        <button type="button" class="oxchoice" data-v="O">O 맞다</button><button type="button" class="oxchoice" data-v="X">X 아니다</button>
+        <p class="oxfb" hidden></p><p class="answer" hidden>정답: O — 이유: 디지털 기기에서 중국어를 입력할 때 알파벳 형태의 한어병음을 쳐서 한자를 변환하는 방식이 가장 널리 사용됩니다.</p>
+      </div>
+      <div class="oxitem" data-answer="X">
+        <p class="oxq">4. 성모는 중국어 한 음절에서 뒷부분에 오는 모음 성분을 가리킨다.</p>
+        <button type="button" class="oxchoice" data-v="O">O 맞다</button><button type="button" class="oxchoice" data-v="X">X 아니다</button>
+        <p class="oxfb" hidden></p><p class="answer" hidden>정답: X — 이유: 성모는 음절의 앞부분 자음 성분이며, 뒷부분 모음 성분은 운모입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span> 해보기</h2>
+    <ol class="steps">
+      <li>상황 읽기 — 화공·전자 분야의 주요 중국 브랜드나 부품 표기(예: Xiaomi, Baidu 등)의 한어병음 표기를 살펴봅니다.</li>
+      <li>개념 적용 — 주어진 한어병음 단어에서 성모, 운모, 성조를 각각 분리해 보고, 1~4성 성조에 맞게 소리 내어 발음해 봅니다.</li>
+      <li>AI 활용 — AI 성조 발음 분석 서비스를 이용해 내 목소리를 녹음하고, 표준 성조 음고 곡선과 내 발음 그래프를 비교합니다.</li>
+      <li>비교·검토 — AI가 피드백해 준 성조 오류(예: 3성의 낮추기 미흡, 4성의 떨어뜨리기 부족)를 확인하고 교정해 봅니다.</li>
+      <li>산출물 만들기 — 전공 관련 한어병음을 스마트폰 키보드로 직접 입력하여 올바른 한자를 찾아 입력해 보고 결과를 정리합니다.</li>
+    </ol>
+    <div class="tip">학생 작성 예시: "나는 3성 발음 시 끝까지 낮추지 못한다는 AI 피드백을 받아, 목소리 톤을 최대한 눌러주는 연습을 한 후 다시 입력해 보았다."</div>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span> 오늘의 정리 질문 ✍️</h2>
+    <p class="formnote">답을 적고 제출하면 선생님께 전송돼요. 위 OX와 달리 Q1~Q4는 구글시트에 기록됩니다.</p>
+
+    <form class="quiz" id="quizForm">
+      <input type="hidden" name="실습" value="중국어 발음">
+
+      <div class="row">
+        <label>학번 <input name="학번" required placeholder="예: 20101" inputmode="numeric" autocomplete="off"></label>
+        <label>이름 <input name="이름" required placeholder="홍길동" autocomplete="off"></label>
+      </div>
+
+      <div class="qf"><p class="qq">Q1. 오늘 배운 보통화, 한어병음, 성조의 뜻과 중국어 발음의 3요소(성모, 운모, 성조)를 자신의 말로 설명해 보세요.</p><textarea name="q1" rows="3" placeholder="여기에 적어보기"></textarea></div>
+      <div class="qf"><p class="qq">Q2. 스마트폰 키보드로 한자를 입력하거나 화공·전자 전공 제품을 검색할 때 한어병음과 성조 지식이 어떻게 쓰이는지 설명해 보세요.</p><textarea name="q2" rows="3" placeholder="여기에 적어보기"></textarea></div>
+      <div class="qf"><p class="qq">Q3. AI 성조 교정기나 자동완성 추천 기능을 활용할 때 유용한 점은 무엇이며, 발음 원리를 모른 채 AI만 의존하면 어떤 한계나 문제점이 생길 수 있는지 작성해 보세요.</p><textarea name="q3" rows="3" placeholder="여기에 적어보기"></textarea></div>
+      <div class="qf"><p class="qq">Q4. 오늘 배운 중국어 발음 내용 중 가장 핵심이라고 생각하는 내용을 한 문장으로 정의하고, 그렇게 판단한 근거를 적어 보세요.</p><textarea name="q4" rows="3" placeholder="여기에 적어보기"></textarea></div>
+
+      <button type="submit" class="submitbtn">📤 제출하기</button>
+      <div class="formstatus" id="formStatus" aria-live="polite"></div>
+      <p class="formnote">제출하면 선생님 구글시트로 바로 전송돼요. (한 번만 제출)</p>
+    </form>
+  </section>
+  <footer>중국어과 「0단원. 중국어 발음」 · 나만의 수업 코스웨어</footer>
+</div>
+
+<script>
+  // ============================================================
+  // 배포한 Apps Script 웹앱 주소
+  // ============================================================
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5AyJhbN6b7iNBdmDdpS92DebPq1M601s3NGFkoRNBrZYw8kPloVKrBKF11p01RzABzw/exec";
+
+  (function(){
+    var f = document.getElementById('quizForm');
+    var s = document.getElementById('formStatus');
+
+    // 복사·붙여넣기 차단 — 직접 입력 유도
+    function _warnPaste(){ s.className='formstatus err'; s.textContent='✍️ 붙여넣기는 안 돼요. 직접 입력해 주세요.'; }
+    function _blockPaste(e){ e.preventDefault(); _warnPaste(); }
+    var _guardFields = f.querySelectorAll('input, textarea');
+    _guardFields.forEach(function(el){
+      el.addEventListener('paste', _blockPaste);
+      el.addEventListener('drop', _blockPaste);
+      el.addEventListener('copy', function(e){ e.preventDefault(); });
+      el.addEventListener('cut', function(e){ e.preventDefault(); });
+      el.addEventListener('dragover', function(e){ e.preventDefault(); });
+      el.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+      el.addEventListener('beforeinput', function(e){
+        var it = e.inputType || '';
+        if(it === 'insertFromPaste' || it === 'insertFromDrop' || it === 'insertFromPasteAsQuotation'){ _blockPaste(e); }
+      });
+    });
+    f.addEventListener('keydown', function(e){
+      var k = (e.key || '').toLowerCase();
+      if((e.metaKey || e.ctrlKey) && (k === 'v' || k === 'c' || k === 'x')){ e.preventDefault(); if(k === 'v') _warnPaste(); }
+    });
+    f.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      if(!SCRIPT_URL || !/^https?:\/\/.+\/exec$/.test(SCRIPT_URL)){
+        s.className='formstatus err';
+        s.textContent='⚠️ 아직 제출 주소가 설정되지 않았어요. (/exec 로 끝나는 주소여야 해요) 선생님께 알려주세요.';
+        return;
+      }
+      var btn = f.querySelector('.submitbtn');
+      var body = new URLSearchParams(new FormData(f));
+      function done(){ s.className='formstatus ok'; s.textContent='✅ 제출 완료! 수고했어요.'; btn.disabled=true; btn.textContent='제출됨'; }
+      var ok=false;
+      try{ ok = navigator.sendBeacon(SCRIPT_URL, body); }catch(e){ ok=false; }
+      if(ok){ done(); }
+      else{ fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',body:body}).then(done).catch(function(){
+        s.className='formstatus err'; s.textContent='⚠️ 전송에 실패했어요. 인터넷을 확인하고 다시 제출해 주세요.'; }); }
+    });
+
+    // 개념 확인 OX — 클릭 시 즉시 정답/오답 표시 (구글시트 전송과 무관)
+    document.querySelectorAll('.oxitem').forEach(function(item){
+      var ans = item.getAttribute('data-answer');
+      var fb = item.querySelector('.oxfb');
+      var reason = item.querySelector('.answer');
+      if(reason) reason.hidden = true;
+      item.querySelectorAll('.oxchoice').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          item.querySelectorAll('.oxchoice').forEach(function(b){ b.classList.remove('correct','wrong'); });
+          var ok = (btn.getAttribute('data-v') === ans);
+          btn.classList.add(ok ? 'correct' : 'wrong');
+          if(fb){ fb.textContent = ok ? '✅ 정답이에요!' : '❌ 다시 생각해 볼까요?'; fb.className = 'oxfb ' + (ok ? 'ok' : 'err'); fb.hidden = false; }
+          if(reason) reason.hidden = false;
+        });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
